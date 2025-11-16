@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>乐乐 & Arin — 独属于我们的时空恋爱信</title>
+<title>MOlan & Arin — 独属于我们的时空恋爱信</title>
 <style>
 * {margin:0; padding:0; box-sizing:border-box;}
 body, html {width:100vw; height:100vh; overflow:hidden; font-family:"Microsoft YaHei",sans-serif; background:#000;}
@@ -30,11 +30,11 @@ h1 {font-size:28px; color:#ff69b4; margin-bottom:15px;} .divider {font-size:32px
 </div>
 
 <div class="container" id="mainContainer">
-  <h1>乐乐 & Arin / 아린</h1>
+  <h1>Molan & Arin / 아린</h1>
   <div class="divider">💝</div>
   <p id="message">오늘도 귀여운 고양이처럼 행복하길 💛\n今天也要像小猫一样开心 💖</p>
   <div class="stats">
-    <p id="love-days">乐乐 & Arin / 아린 已经相爱 0 天 💖</p>
+    <p id="love-days">MOlan & Arin / 아린 已经相爱 0 天 💖</p>
     <p id="countdown">距离约定还有 …… ⏳</p>
   </div>
   <button id="playBtn" style="display:none;">🎵 播放钢琴曲</button>
@@ -150,7 +150,7 @@ let index=0; const messageEl=document.getElementById('message');
 async function typeWriter(text){ messageEl.textContent=''; for(const c of text){ messageEl.textContent+=c; await new Promise(r=>setTimeout(r,20+Math.random()*30)); } }
 async function autoSwitch(){ while(true){ index=(index+1)%messages.length; await typeWriter(messages[index]); await new Promise(r=>setTimeout(r,9000)); } }
 // 时间相关
-const loveStart = new Date("2025-10-12"); function updateLoveDays(){ const now=new Date(); const diff=Math.floor((now-loveStart)/(1000*60*60*24)); document.getElementById('love-days').textContent=`乐乐 & Arin / 아린 已经相爱 ${diff} 天 💖`; }
+const loveStart = new Date("2025-10-12"); function updateLoveDays(){ const now=new Date(); const diff=Math.floor((now-loveStart)/(1000*60*60*24)); document.getElementById('love-days').textContent=`MOlan & Arin / 아린 已经相爱 ${diff} 天 💖`; }
 const meetingDate = new Date("2029-06-01T00:00:00"); function updateCountdown(){ const now=new Date(); let diff=meetingDate-now; if(diff<=0){ document.getElementById('countdown').textContent="我们终于见面啦! 💛 / 드디어 만났어! 💖"; return; } const days=Math.floor(diff/(1000*60*60*24)); const hours=Math.floor((diff/(1000*60*60))%24); const minutes=Math.floor((diff/(1000*60))%60); const seconds=Math.floor((diff/1000)%60); document.getElementById('countdown').textContent=`距离约定还有 ${days}天 ${hours}小时 ${minutes}分 ${seconds}秒 ⏳ / 약속까지 ${days}일 ${hours}시간 ${minutes}분 ${seconds}초 남았어 💞`; }
 setInterval(updateLoveDays,60000); setInterval(updateCountdown,1000);
 // 音乐与动画
@@ -165,3 +165,4 @@ function initPageScripts(){ autoSwitch().catch(()=>{}); updateLoveDays(); update
 </script>
 </body>
 </html>
+
